@@ -32,7 +32,7 @@ export function ToastPortal(property: Component.ToastPortal): JSX.Element {
 }
 
 export function ToastViewport({ className, ...property }: Component.ToastViewport): JSX.Element {
-	return <ToastPrimitive.Viewport data-slot={'toast-viewport'} className={cn('pointer-events-none fixed inset-x-4 bottom-4 z-50 mx-auto w-auto max-w-sm outline-none', 'sm:inset-s-auto sm:inset-e-4 sm:mx-0 sm:w-full', className)} {...property} />
+	return <ToastPrimitive.Viewport data-slot={'toast-viewport'} className={cn('pointer-events-none fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 mx-auto w-auto max-w-sm outline-none', 'sm:inset-s-auto sm:inset-e-[max(1rem,env(safe-area-inset-right))] sm:mx-0 sm:w-full', className)} {...property} />
 }
 
 export function ToastContent({ className, ...property }: Component.ToastContent): JSX.Element {
@@ -97,13 +97,13 @@ function ToastList(): JSX.Element {
 	)
 }
 
-export function ToastStack({ children, toastManager = toast, ...property }: Component.ToastStack): JSX.Element {
+export function ToastStack({ children, className, toastManager = toast, ...property }: Component.ToastStack): JSX.Element {
 	return (
 		<ToastProvider toastManager={toastManager} {...property}>
 			{children}
 			
 			<ToastPortal>
-				<ToastViewport>
+				<ToastViewport className={className}>
 					<ToastList />
 				</ToastViewport>
 			</ToastPortal>
