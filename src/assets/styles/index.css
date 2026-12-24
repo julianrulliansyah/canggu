@@ -249,4 +249,51 @@
 
 		font-feature-settings : var(--canggu-typeface-feature);
     }
+
+	input:placeholder-shown {
+		text-overflow : ellipsis;
+	}
+
+	:is(button, [role=button]):not(:disabled, [aria-disabled=true]) {
+		cursor : pointer;
+	}
+}
+
+@media (pointer : coarse) {
+	input,
+	select,
+	textarea {
+		font-size : 1rem;
+	}
+}
+
+@media (forced-colors : active) {
+	svg {
+		color : CanvasText;
+	}
+
+    :is([aria-checked=true],
+	[aria-current]:not([aria-current=false]),
+	[aria-pressed=true], [aria-selected=true]) {
+		outline        : 0.0625rem solid Highlight;
+		outline-offset : -0.0625rem;
+	}
+
+	:focus-visible, [data-highlighted] {
+		outline        : 0.1875rem solid Highlight;
+		outline-offset : 0.0625rem;
+	}
+}
+
+@media (prefers-reduced-motion : reduce) {
+	*,
+	::before,
+	::after {
+		scroll-behavior     : auto;
+		transition-duration : 0.01ms;
+	}
+
+	.animate-pulse {
+		animation : none;
+	}
 }
