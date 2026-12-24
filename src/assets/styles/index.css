@@ -46,6 +46,7 @@
     --color-accent                     : var(--canggu-color-accent);
     --color-accent-foreground          : var(--canggu-color-accent-foreground);
     --color-destructive                : var(--canggu-color-destructive);
+    --color-caution                    : var(--canggu-color-caution);
     --color-halo                       : var(--canggu-color-halo);
     --color-edge                       : var(--canggu-color-edge);
     --color-haze                       : var(--canggu-color-haze);

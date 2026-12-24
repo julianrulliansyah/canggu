@@ -15,6 +15,7 @@
         --canggu-color-accent                     : light-dark(oklch(0.965 0.000 286.375), oklch(0.275 0.005 286.035));
         --canggu-color-accent-foreground          : light-dark(oklch(0.210 0.005 285.885), oklch(0.985 0.000   0.000));
         --canggu-color-destructive                : light-dark(oklch(0.575 0.245  27.325), oklch(0.705 0.190  22.215));
+        --canggu-color-caution                    : light-dark(oklch(0.900 0.065  96.000), oklch(0.900 0.065  96.000));
         --canggu-color-halo                       : light-dark(oklch(0.705 0.015 286.065), oklch(0.550 0.015 285.940));
         --canggu-color-edge                       : light-dark(oklch(0.920 0.005 286.320), oklch(1.000 0.000   0.000 / 10%));
         --canggu-color-haze                       : light-dark(oklch(0.920 0.005 286.320), oklch(1.000 0.000   0.000 / 15%));
