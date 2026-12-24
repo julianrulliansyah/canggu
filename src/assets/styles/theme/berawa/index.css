@@ -46,13 +46,14 @@
         --canggu-color-sidebar-branch             : var(--canggu-color-sidebar-edge);
 
         --canggu-radius               : 0.625rem;
+        --canggu-radius-button        : var(--canggu-radius);
         --canggu-radius-sidebar-inset : 0;
         --canggu-radius-sidebar-item  : calc(var(--canggu-radius) * 0.8);
 
         --canggu-typeface-body    : 'Inter Variable', sans-serif;
         --canggu-typeface-heading : 'Geist Variable', sans-serif;
-        --canggu-typeface-size    : 1rem;
         --canggu-typeface-feature : normal;
+        --canggu-typeface-size    : 1rem;
 
         --canggu-spacing-control-lg             : 2.375rem;
         --canggu-spacing-control-md             : 2.25rem;

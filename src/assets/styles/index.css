@@ -84,6 +84,7 @@
     --radius-3xl : calc(var(--canggu-radius) * 2.2);
     --radius-4xl : calc(var(--canggu-radius) * 2.6);
 
+    --radius-button        : var(--canggu-radius-button);
     --radius-sidebar-inset : var(--canggu-radius-sidebar-inset);
     --radius-sidebar-item  : var(--canggu-radius-sidebar-item);
 

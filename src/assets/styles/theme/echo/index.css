@@ -30,13 +30,14 @@
         --canggu-color-sidebar-inset             : var(--canggu-color-card);
         --canggu-color-sidebar-inset-edge        : light-dark(transparent, oklch(from var(--canggu-color-edge) l c h / calc(alpha * 0.3)));
 
+        --canggu-radius-button        : 100rem;
         --canggu-radius-sidebar-inset : calc(var(--canggu-radius) * 2.2);
         --canggu-radius-sidebar-item  : var(--canggu-radius);
 
         --canggu-typeface-body    : 'Satoshi', sans-serif;
         --canggu-typeface-heading : 'Satoshi', sans-serif;
-        --canggu-typeface-size    : 0.9375rem;
         --canggu-typeface-feature : 'ss03' 1, 'ss04' 1;
+        --canggu-typeface-size    : 0.9375rem;
 
         --canggu-spacing-sidebar-offset         : 0.375rem;
         --canggu-spacing-sidebar-seam           : 0.1875rem;
