@@ -48,11 +48,11 @@ export function ToastDescription({ className, ...property }: Component.ToastDesc
 }
 
 export function ToastAction({ className, render = <Button variant={'outline'} size={'sm'} />, ...property }: Component.ToastAction): JSX.Element {
-	return <ToastPrimitive.Action data-slot={'toast-action'} render={render} className={cn('shrink-0', className)} {...property} />
+	return <ToastPrimitive.Action data-slot={'toast-action'} render={render} className={cn('-my-1 shrink-0', className)} {...property} />
 }
 
 export function ToastClose({ children, className, render = <Button variant={'ghost'} icon size={'sm'} />, ...property }: Component.ToastClose): JSX.Element {
-	return <ToastPrimitive.Close data-slot={'toast-close'} aria-label={'Close toast'} render={render} className={cn('relative shrink-0 text-mute-foreground after:absolute after:-inset-2 after:content-[""] hover:text-foreground', className)} {...property}>{children ?? <XIcon aria-hidden={'true'} />}</ToastPrimitive.Close>
+	return <ToastPrimitive.Close data-slot={'toast-close'} aria-label={'Close toast'} render={render} className={cn('relative -my-2 -me-1 shrink-0 text-mute-foreground group-has-data-[slot=toast-description]/toast-content:-my-1 after:absolute after:-inset-2 after:content-[""] hover:text-foreground', className)} {...property}>{children ?? <XIcon aria-hidden={'true'} />}</ToastPrimitive.Close>
 }
 
 export function ToastIcon({ type }: Component.ToastIcon): JSX.Element | null {
