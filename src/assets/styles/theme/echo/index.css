@@ -67,3 +67,31 @@
         --canggu-shadow-sidebar-active : 0 0 0 0.0625rem light-dark(oklch(1 0 0), oklch(0.275 0.006 286.035 / 85%)), 0 0.25rem 0.375rem -0.0625rem light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 55%)), 0 0.125rem 0.25rem -0.125rem light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 55%));
     }
 }
+
+@layer components {
+    :where([data-theme=echo]) [data-slot^=menu][data-slot$=popup] {
+        --anchor-width : max-content;
+
+        max-width : min(20rem, 100vw - 2rem);
+    }
+
+    :where([data-theme=echo]) [data-slot=skeleton] {
+        --canggu-color-mute : var(--canggu-color-haze);
+    }
+
+    :where([data-theme=echo]) [data-slot=toast-description] {
+        overflow      : hidden;
+        white-space   : nowrap;
+        text-overflow : ellipsis;
+    }
+}
+
+@layer utilities {
+    [data-theme=echo] .group\/button {
+        background-clip : border-box;
+
+        &[data-variant=destructive]:focus-visible {
+            --tw-ring-color : color-mix(in oklab, var(--canggu-color-destructive) 75%, transparent);
+        }
+    }
+}
