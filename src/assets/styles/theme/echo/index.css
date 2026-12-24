@@ -1,20 +1,34 @@
 @layer theme {
     :where([data-theme=echo]) {
+        --canggu-color-foreground                : light-dark(oklch(0.145 0.000   0.000), oklch(0.985 0.000   0.000));
+        --canggu-color-card-foreground           : light-dark(oklch(0.145 0.000   0.000), oklch(0.985 0.000   0.000));
+        --canggu-color-popover-foreground        : light-dark(oklch(0.145 0.000   0.000), oklch(0.985 0.000   0.000));
+        --canggu-color-primary                   : light-dark(oklch(0.205 0.000   0.000), oklch(0.925 0.005 286.325));
+        --canggu-color-secondary                 : light-dark(oklch(0.970 0.000   0.000), oklch(0.275 0.005 286.035));
+        --canggu-color-secondary-foreground      : light-dark(oklch(0.145 0.000   0.000), oklch(0.985 0.000   0.000));
+        --canggu-color-mute                      : light-dark(oklch(0.970 0.000   0.000), oklch(0.275 0.005 286.035));
+        --canggu-color-mute-foreground           : light-dark(oklch(0.542 0.000   0.000), oklch(0.705 0.015 286.065));
+        --canggu-color-accent                    : light-dark(oklch(0.970 0.000   0.000), oklch(0.275 0.005 286.035));
+        --canggu-color-accent-foreground         : light-dark(oklch(0.145 0.000   0.000), oklch(0.985 0.000   0.000));
+        --canggu-color-destructive               : light-dark(oklch(0.543 0.184  27.879), oklch(0.705 0.190  22.215));
+        --canggu-color-halo                      : light-dark(oklch(0.145 0.000   0.000 / 55%), oklch(0.550 0.015 285.940));
+        --canggu-color-edge                      : light-dark(oklch(0.940 0.000   0.000), oklch(1.000 0.000   0.000 / 10%));
+        --canggu-color-haze                      : light-dark(oklch(0.907 0.000   0.000), oklch(1.000 0.000   0.000 / 15%));
         --canggu-color-sidebar                   : light-dark(oklch(0.985 0.000   0.000), var(--canggu-color-background));
         --canggu-color-sidebar-halo              : light-dark(oklch(0.922 0.000   0.000 / 50%), oklch(0.274 0.006 286.033));
-        --canggu-color-sidebar-canvas            : var(--canggu-color-sidebar);
-        --canggu-color-sidebar-inset             : var(--canggu-color-card);
-        --canggu-color-sidebar-inset-edge        : light-dark(transparent, oklch(from var(--canggu-color-edge) l c h / calc(alpha * 0.3)));
+        --canggu-color-sidebar-active            : light-dark(transparent, oklch(0.705 0.015 286.067 / 10%));
+        --canggu-color-sidebar-active-foreground : light-dark(var(--canggu-color-foreground), oklch(from var(--canggu-color-foreground) l c h / 85%));
+        --canggu-color-sidebar-branch            : light-dark(oklch(0.870 0.000   0.000), oklch(0.274 0.006 286.033 / 75%));
         --canggu-color-sidebar-rail              : transparent;
         --canggu-color-sidebar-rail-edge         : light-dark(oklch(0.870 0.000   0.000 / 75%), oklch(0.274 0.006 286.033));
+        --canggu-color-sidebar-hover             : transparent;
+        --canggu-color-sidebar-hover-foreground  : light-dark(var(--canggu-color-foreground), oklch(from var(--canggu-color-foreground) l c h / 85%));
         --canggu-color-sidebar-item              : light-dark(var(--canggu-color-foreground), oklch(from var(--canggu-color-foreground) l c h / 85%));
         --canggu-color-sidebar-leaf              : light-dark(var(--canggu-color-foreground), oklch(from var(--canggu-color-foreground) l c h / 65%));
         --canggu-color-sidebar-leaf-icon         : currentColor;
-        --canggu-color-sidebar-hover             : transparent;
-        --canggu-color-sidebar-hover-foreground  : var(--canggu-color-sidebar-item);
-        --canggu-color-sidebar-active            : light-dark(transparent, oklch(0.705 0.015 286.067 / 10%));
-        --canggu-color-sidebar-active-foreground : var(--canggu-color-sidebar-item);
-        --canggu-color-sidebar-branch            : light-dark(oklch(0.870 0.000   0.000), oklch(0.274 0.006 286.033 / 75%));
+        --canggu-color-sidebar-canvas            : var(--canggu-color-sidebar);
+        --canggu-color-sidebar-inset             : var(--canggu-color-card);
+        --canggu-color-sidebar-inset-edge        : light-dark(transparent, oklch(from var(--canggu-color-edge) l c h / calc(alpha * 0.3)));
 
         --canggu-radius-sidebar-inset : calc(var(--canggu-radius) * 2.2);
         --canggu-radius-sidebar-item  : var(--canggu-radius);
