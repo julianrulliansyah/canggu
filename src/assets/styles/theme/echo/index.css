@@ -21,6 +21,7 @@
 
         --canggu-typeface-body    : 'Satoshi', sans-serif;
         --canggu-typeface-heading : 'Satoshi', sans-serif;
+        --canggu-typeface-size    : 0.9375rem;
         --canggu-typeface-feature : 'ss03' 1, 'ss04' 1;
 
         --canggu-spacing-sidebar-offset         : 0.375rem;
