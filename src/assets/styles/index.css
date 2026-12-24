@@ -116,6 +116,10 @@
     --spacing-sidebar-branch-gap     : var(--canggu-spacing-sidebar-branch-gap);
     --spacing-sidebar-branch-padding : var(--canggu-spacing-sidebar-branch-padding);
 
+    --shadow-xs : var(--canggu-shadow-xs);
+    --shadow-md : var(--canggu-shadow-md);
+    --shadow-lg : var(--canggu-shadow-lg);
+
     --shadow-sidebar-inset  : var(--canggu-shadow-sidebar-inset);
     --shadow-sidebar-active : var(--canggu-shadow-sidebar-active);
 }

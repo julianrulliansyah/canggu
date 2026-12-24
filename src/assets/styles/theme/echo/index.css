@@ -59,6 +59,10 @@
         --canggu-position-sidebar-rail-shift : 0;
         --canggu-position-sidebar-rail-line  : calc(100% - 0.125rem);
 
+        --canggu-shadow-xs : 0 0 0 0.0625rem var(--canggu-color-edge), 0 0.0625rem 0.125rem 0 oklch(0 0 0 / 5%);
+        --canggu-shadow-md : 0 0.25rem 1.5rem 0 oklch(0.179 0.017 273.682 / 10%);
+        --canggu-shadow-lg : 0 0.4375rem 2rem 0 oklch(0.179 0.017 273.682 / 18%);
+
         --canggu-shadow-sidebar-inset  : 0 0.25rem 0.375rem -0.0625rem oklch(0 0 0 / 5%), 0 0.125rem 0.25rem -0.125rem oklch(0 0 0 / 5%);
         --canggu-shadow-sidebar-active : 0 0 0 0.0625rem light-dark(oklch(1 0 0), oklch(0.275 0.006 286.035 / 85%)), 0 0.25rem 0.375rem -0.0625rem light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 55%)), 0 0.125rem 0.25rem -0.125rem light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 55%));
     }
