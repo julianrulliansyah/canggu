@@ -28,7 +28,7 @@ export function MenuBarPopup({ align = 'start', alignOffset = -4, className, sid
 }
 
 export function MenuBarGroupLabel({ className, ...property }: Component.MenuBarGroupLabel): JSX.Element {
-	return <MenuGroupLabel data-slot={'menu-bar-group-label'} className={cn('text-sm', className)} {...property} />
+	return <MenuGroupLabel data-slot={'menu-bar-group-label'} className={cn('text-menu leading-5', className)} {...property} />
 }
 
 export function MenuBarItem({ className, ...property }: Component.MenuBarItem): JSX.Element {
@@ -37,8 +37,8 @@ export function MenuBarItem({ className, ...property }: Component.MenuBarItem): 
 
 export function MenuBarCheckboxItem({ children, className, inset, ...property }: Component.MenuBarCheckboxItem): JSX.Element {
 	return (
-		<MenuPrimitive.CheckboxItem data-slot={'menu-bar-checkbox-item'} data-inset={inset} className={cn('relative flex cursor-default items-center gap-1.5 rounded-md py-1 ps-7 pe-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0', className)} {...property}>
-			<MenuPrimitive.CheckboxItemIndicator data-slot={'menu-bar-checkbox-item-indicator'} className={'pointer-events-none absolute inset-s-1.5 flex size-4 items-center justify-center [&_svg:not([class*="size-"])]:size-4'}>
+		<MenuPrimitive.CheckboxItem data-slot={'menu-bar-checkbox-item'} data-inset={inset} className={cn('relative flex cursor-default items-center gap-1.5 rounded-md py-1 ps-7 pe-menu-item-padding text-menu leading-5 outline-hidden select-none focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0', className)} {...property}>
+			<MenuPrimitive.CheckboxItemIndicator data-slot={'menu-bar-checkbox-item-indicator'} className={'pointer-events-none absolute inset-s-1.5 flex size-4 items-center justify-center [&_svg:not([class*="size-"])]:size-[calc(8em/7)]'}>
 				<Check />
 			</MenuPrimitive.CheckboxItemIndicator>
 			
@@ -53,8 +53,8 @@ export function MenuBarRadioGroup(property: Component.MenuBarRadioGroup): JSX.El
 
 export function MenuBarRadioItem({ children, className, inset, ...property }: Component.MenuBarRadioItem): JSX.Element {
 	return (
-		<MenuPrimitive.RadioItem data-slot={'menu-bar-radio-item'} data-inset={inset} className={cn('relative flex cursor-default items-center gap-1.5 rounded-md py-1 ps-7 pe-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4', className)} {...property}>
-			<MenuPrimitive.RadioItemIndicator data-slot={'menu-bar-radio-item-indicator'} className={'pointer-events-none absolute inset-s-1.5 flex size-4 items-center justify-center [&_svg:not([class*="size-"])]:size-4'}>
+		<MenuPrimitive.RadioItem data-slot={'menu-bar-radio-item'} data-inset={inset} className={cn('relative flex cursor-default items-center gap-1.5 rounded-md py-1 ps-7 pe-menu-item-padding text-menu leading-5 outline-hidden select-none focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-[calc(8em/7)]', className)} {...property}>
+			<MenuPrimitive.RadioItemIndicator data-slot={'menu-bar-radio-item-indicator'} className={'pointer-events-none absolute inset-s-1.5 flex size-4 items-center justify-center [&_svg:not([class*="size-"])]:size-[calc(8em/7)]'}>
 				<Check />
 			</MenuPrimitive.RadioItemIndicator>
 			
