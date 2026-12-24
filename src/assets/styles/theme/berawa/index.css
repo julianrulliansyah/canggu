@@ -31,9 +31,9 @@
         --canggu-color-sidebar-accent-foreground  : light-dark(oklch(0.210 0.005 285.885), oklch(0.985 0.000   0.000));
         --canggu-color-sidebar-edge               : light-dark(oklch(0.920 0.005 286.320), oklch(1.000 0.000   0.000 / 10%));
         --canggu-color-sidebar-halo               : light-dark(oklch(0.705 0.015 286.065), oklch(0.550 0.015 285.940));
-        --canggu-color-sidebar-canvas             : transparent;
         --canggu-color-sidebar-inset              : var(--canggu-color-background);
         --canggu-color-sidebar-inset-edge         : transparent;
+        --canggu-color-sidebar-canvas             : transparent;
         --canggu-color-sidebar-rail               : var(--canggu-color-sidebar-edge);
         --canggu-color-sidebar-rail-edge          : var(--canggu-color-sidebar-edge);
         --canggu-color-sidebar-item               : var(--canggu-color-sidebar-foreground);
