@@ -40,8 +40,8 @@
         --canggu-typeface-size    : 0.9375rem;
         --canggu-typeface-menu    : calc(var(--canggu-typeface-size) * 0.8);
 
-        --canggu-spacing-menu-padding           : 0.295rem;
-        --canggu-spacing-menu-item-padding      : 0.465rem;
+        --canggu-spacing-menu-padding           : 0.3125rem;
+        --canggu-spacing-menu-item-padding      : 0.5rem;
         --canggu-spacing-sidebar-offset         : 0.375rem;
         --canggu-spacing-sidebar-seam           : 0.1875rem;
         --canggu-spacing-sidebar-inset-edge     : 0.0625rem;
@@ -75,6 +75,10 @@
         max-width : min(20rem, 100vw - 2rem);
     }
 
+    :where([data-theme=echo]) :is([role^=menuitem], [data-slot=select-item]) {
+        min-height : 1.875rem;
+    }
+
     :where([data-theme=echo]) [data-slot=skeleton] {
         --canggu-color-mute : var(--canggu-color-haze);
     }
@@ -103,6 +107,10 @@
     }
 
     @media (pointer : coarse) {
+        [data-theme=echo] [data-slot=tabs-list] {
+            height : auto;
+        }
+
         [data-theme=echo] [data-slot=dialog-close].absolute {
             top              : 0.25rem;
             inset-inline-end : 0.25rem;
