@@ -56,16 +56,16 @@ export function FormSelectPopup({ align, alignItemWithTrigger = true, alignOffse
 }
 
 export function FormSelectGroup({ className, ...property }: Component.FormSelectGroup): JSX.Element {
-	return <Select.Group data-slot={'select-group'} className={cn('scroll-my-1 p-1', className)} {...property} />
+	return <Select.Group data-slot={'select-group'} className={cn('scroll-my-1 p-menu-padding', className)} {...property} />
 }
 
 export function FormSelectGroupLabel({ className, ...property }: Component.FormSelectGroupLabel): JSX.Element {
-	return <Select.GroupLabel data-slot={'select-group-label'} className={cn('px-1.5 py-1 text-xs text-mute-foreground', className)} {...property} />
+	return <Select.GroupLabel data-slot={'select-group-label'} className={cn('px-menu-item-padding py-1 text-xs text-mute-foreground', className)} {...property} />
 }
 
 export function FormSelectItem({ children, className, ...property }: Component.FormSelectItem): JSX.Element {
 	return (
-		<Select.Item data-slot={'select-item'} className={cn('relative flex w-full cursor-default items-center gap-1.5 rounded-md py-1 ps-1.5 pe-8 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2', className)} {...property}>
+		<Select.Item data-slot={'select-item'} className={cn('relative flex w-full cursor-default items-center gap-1.5 rounded-md py-1 ps-menu-item-padding pe-8 text-menu leading-5 outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-[calc(8em/7)] *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2', className)} {...property}>
 			<Select.ItemText className={'flex flex-1 shrink-0 gap-2 whitespace-nowrap'}>{children}</Select.ItemText>
 
 			<Select.ItemIndicator className={'pointer-events-none absolute inset-e-2 flex size-4 items-center justify-center'}>
@@ -76,5 +76,5 @@ export function FormSelectItem({ children, className, ...property }: Component.F
 }
 
 export function FormSelectSeparator({ className, ...property }: Component.FormSelectSeparator): JSX.Element {
-	return <Select.Separator data-slot={'select-separator'} className={cn('pointer-events-none -mx-1 my-1 h-px bg-edge', className)} {...property} />
+	return <Select.Separator data-slot={'select-separator'} className={cn('pointer-events-none -mx-menu-padding my-1 h-px bg-edge', className)} {...property} />
 }
