@@ -1,3 +1,30 @@
+## [1.1.8](https://github.com/julianrulliansyah/canggu/compare/v1.1.7...v1.1.8) (2026-12-24)
+
+### Refinements
+
+* **assets/styles/theme/echo:** define height of menu rows and release height of tab list ([a90b2e6](https://github.com/julianrulliansyah/canggu/commit/a90b2e6c2da5b137c70101752e294411e81fb7fd))
+* **assets/styles/theme/echo:** enlarge controls upon devices operated by touch ([ffdd557](https://github.com/julianrulliansyah/canggu/commit/ffdd557d008bb34f4aa978020be805900bf50c58))
+* **assets/styles/theme/echo:** introduce neutral palette and arrange sidebar tokens ([909a227](https://github.com/julianrulliansyah/canggu/commit/909a227742d98fe9db29427902d99ad4fd70f58a))
+* **assets/styles/theme/echo:** reduce base of type to fifteen pixels ([d6e13ab](https://github.com/julianrulliansyah/canggu/commit/d6e13ab7c7f8a778b45ba940b1553479fac43004))
+* **assets/styles/theme/echo:** set appearance of menu and skeleton and toast and buttons ([3643e30](https://github.com/julianrulliansyah/canggu/commit/3643e3072d95361b325bb3d66ebf0b348ab69cd8))
+* **assets/styles:** derive standard shadows from themes and soften each within echo ([78e4fc0](https://github.com/julianrulliansyah/canggu/commit/78e4fc0aad535fc08bef5f7c4437c5a3e5a11940))
+* **assets/styles:** establish pointer and contrast and motion rules for every theme ([b05d215](https://github.com/julianrulliansyah/canggu/commit/b05d21595ab11387f49adcbe9418850c4a8d16ae))
+* **assets/styles:** introduce button radius token within both themes ([8139531](https://github.com/julianrulliansyah/canggu/commit/8139531c29a243cbb912943caca183563577c704))
+* **assets/styles:** introduce pale yellow caution color for warnings in both themes ([d697d55](https://github.com/julianrulliansyah/canggu/commit/d697d55c0fdef2e5dcc77c5df3b47c34e92c5772))
+* **assets/styles:** introduce tokens for menu and widen spacing of sidebar branches ([cf121ee](https://github.com/julianrulliansyah/canggu/commit/cf121ee8be8605bfa76850d98b9a54498812102b))
+* **components/button:** adopt radius token of theme as default shape ([d975084](https://github.com/julianrulliansyah/canggu/commit/d975084a28a31770a5a9ee47f067c658fa05b333))
+* **components/form:** base radius of input group button upon button token ([a4ff475](https://github.com/julianrulliansyah/canggu/commit/a4ff475dce050e8d0d27efe85c06d7f1b01aa370))
+* **components/form:** size rows and icons of select list from menu tokens ([1e4abd0](https://github.com/julianrulliansyah/canggu/commit/1e4abd091bd60e09c2469f811e96b9cbf6dbd96f))
+* **components/menu:** draw rows and icons from theme tokens and align submenu arrow ([8fe2ccd](https://github.com/julianrulliansyah/canggu/commit/8fe2ccd2afccb0494417048227cafb58bb1c4853))
+* **components/toast:** clear safe area of phones and accept class for viewport ([478ca25](https://github.com/julianrulliansyah/canggu/commit/478ca25826cac591c7563134a782c253c8214379))
+* **components/toast:** reduce height of notifications bearing title alone ([bf9aae4](https://github.com/julianrulliansyah/canggu/commit/bf9aae4e4c6184a68567cfdcf2a799263e75949d))
+* **utilities/class:** extend class merge with padding and type scales of menus ([8ebfb45](https://github.com/julianrulliansyah/canggu/commit/8ebfb4599c780666069c716b97b7ecc2a8c2b5ed))
+* **utilities/class:** register button radius among theme tokens of class merge ([26ea0d3](https://github.com/julianrulliansyah/canggu/commit/26ea0d32b4ba71dbe0ca856efd1030aa7644d504))
+
+### Refactors
+
+* **assets/styles/theme/berawa:** order sidebar canvas after inset and inset edge ([4a513df](https://github.com/julianrulliansyah/canggu/commit/4a513df4a645571bb4ad7eb7cab4eb3409258e1b))
+
 ## [1.1.7](https://github.com/julianrulliansyah/canggu/compare/v1.1.6...v1.1.7) (2026-10-04)
 
 ### Refinements
