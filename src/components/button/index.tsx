@@ -8,7 +8,7 @@ import { cva }                       from 'class-variance-authority'
 
 import { cn } from '@/utilities/class'
 
-export const ButtonCVA = cva('group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-none duration-100 outline-none select-none hover:transition-colors focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-halo/50 focus-visible:transition-colors active:transition-colors disabled:pointer-events-none disabled:opacity-50 aria-expanded:transition-colors aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/15 aria-invalid:transition-colors dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_[data-slot=spinner]]:size-3.25 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-3.25', {
+export const ButtonCVA = cva('group/button inline-flex shrink-0 items-center justify-center rounded-button border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-none duration-100 outline-none select-none hover:transition-colors focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-halo/50 focus-visible:transition-colors active:transition-colors disabled:pointer-events-none disabled:opacity-50 aria-expanded:transition-colors aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/15 aria-invalid:transition-colors dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_[data-slot=spinner]]:size-3.25 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-3.25', {
 	variants : {
 		round : {
 			'none' : 'rounded-none',
@@ -43,7 +43,6 @@ export const ButtonCVA = cva('group/button inline-flex shrink-0 items-center jus
 	},
 	defaultVariants : {
 		icon    : false,
-		round   : 'lg',
 		size    : 'md',
 		variant : 'primary',
 	},
@@ -96,6 +95,6 @@ export const ButtonCVA = cva('group/button inline-flex shrink-0 items-center jus
 	],
 })
 
-export function Button({ className, icon = false, render, nativeButton = render === undefined || typeof render === 'function' || (isValidElement(render) && render.type === 'button'), round = 'lg', size = 'md', variant = 'primary', ...property }: Component.Button): JSX.Element {
+export function Button({ className, icon = false, render, nativeButton = render === undefined || typeof render === 'function' || (isValidElement(render) && render.type === 'button'), round, size = 'md', variant = 'primary', ...property }: Component.Button): JSX.Element {
 	return <ButtonPrimitive data-slot={'button'} data-variant={variant} className={cn(ButtonCVA({ className, icon, round, size, variant }))} render={render} nativeButton={nativeButton} {...property} />
 }
