@@ -69,12 +69,12 @@ export const FormInputGroupButtonCVA = cva('flex items-center gap-2 text-sm shad
 		{
 			icon  : false,
 			size  : 'xs',
-			class : 'gap-1 rounded-[calc(var(--canggu-radius)-0.1875rem)] px-1.5 [&>svg:not([class*="size-"])]:size-3.5',
+			class : 'gap-1 rounded-[calc(var(--canggu-radius-button)-0.1875rem)] px-1.5 [&>svg:not([class*="size-"])]:size-3.5',
 		},
 		{
 			icon  : true,
 			size  : 'xs',
-			class : 'rounded-[calc(var(--canggu-radius)-0.1875rem)] p-0 has-[>svg]:p-0',
+			class : 'rounded-[calc(var(--canggu-radius-button)-0.1875rem)] p-0 has-[>svg]:p-0',
 		},
 		{
 			icon  : true,
