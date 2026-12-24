@@ -54,6 +54,7 @@
         --canggu-typeface-heading : 'Geist Variable', sans-serif;
         --canggu-typeface-feature : normal;
         --canggu-typeface-size    : 1rem;
+        --canggu-typeface-menu    : calc(var(--canggu-typeface-size) * 0.875);
 
         --canggu-spacing-control-lg             : 2.375rem;
         --canggu-spacing-control-md             : 2.25rem;
@@ -66,6 +67,8 @@
         --canggu-spacing-switch-height-sm       : 1rem;
         --canggu-spacing-switch-width-sm        : 1.75rem;
         --canggu-spacing-textarea               : 5rem;
+        --canggu-spacing-menu-padding           : 0.25rem;
+        --canggu-spacing-menu-item-padding      : 0.375rem;
         --canggu-spacing-sidebar-offset         : 0;
         --canggu-spacing-sidebar-seam           : 0;
         --canggu-spacing-sidebar-inset-edge     : 0;
@@ -77,7 +80,7 @@
         --canggu-spacing-sidebar-space          : 0.5rem;
         --canggu-spacing-sidebar-branch         : 0;
         --canggu-spacing-sidebar-branch-margin  : 0;
-        --canggu-spacing-sidebar-branch-gap     : 0.25rem;
+        --canggu-spacing-sidebar-branch-gap     : 0.255rem;
         --canggu-spacing-sidebar-branch-padding : 0.125rem;
 
         --canggu-position-sidebar-rail-shift : -50%;

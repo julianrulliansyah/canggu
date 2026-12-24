@@ -29,6 +29,7 @@
     --text-7xl  : calc(var(--canggu-typeface-size) * 4.5);
     --text-8xl  : calc(var(--canggu-typeface-size) * 6);
     --text-9xl  : calc(var(--canggu-typeface-size) * 8);
+    --text-menu : var(--canggu-typeface-menu);
 
     --color-background                 : var(--canggu-color-background);
     --color-foreground                 : var(--canggu-color-foreground);
@@ -99,6 +100,8 @@
     --spacing-switch-height-sm       : var(--canggu-spacing-switch-height-sm);
     --spacing-switch-width-sm        : var(--canggu-spacing-switch-width-sm);
     --spacing-textarea               : var(--canggu-spacing-textarea);
+    --spacing-menu-padding           : var(--canggu-spacing-menu-padding);
+    --spacing-menu-item-padding      : var(--canggu-spacing-menu-item-padding);
     --spacing-sidebar-offset         : var(--canggu-spacing-sidebar-offset);
     --spacing-sidebar-seam           : var(--canggu-spacing-sidebar-seam);
     --spacing-sidebar-inset-edge     : var(--canggu-spacing-sidebar-inset-edge);
