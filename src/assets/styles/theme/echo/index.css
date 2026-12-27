@@ -40,6 +40,10 @@
         --canggu-typeface-size    : 0.9375rem;
         --canggu-typeface-menu    : calc(var(--canggu-typeface-size) * 0.8);
 
+        --canggu-spacing-control-lg             : 2.375rem;
+        --canggu-spacing-control-md             : 2.25rem;
+        --canggu-spacing-control-sm             : 2rem;
+        --canggu-spacing-control-xs             : 1.75rem;
         --canggu-spacing-menu-padding           : 0.3125rem;
         --canggu-spacing-menu-item-padding      : 0.5rem;
         --canggu-spacing-sidebar-offset         : 0.375rem;
