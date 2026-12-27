@@ -14,12 +14,13 @@ export function useKeyboard({ key, hold, onAction }: Component.HooksKeyboard): v
 	useEffect(() => {
 		const perform = {
 			down : (event: KeyboardEvent): void => {
-				if (!(event.key === key) || !(hold === 'meta' || (hold === 'command' && /Mac|iPhone|iPad/.test(navigator.userAgent)) ? event.metaKey : event.ctrlKey))
+				if (!(event.key === key || (!event.shiftKey && event.key.toLowerCase() === key.toLowerCase())) || !(hold === 'meta' || (hold === 'command' && /Mac|iPhone|iPad/.test(navigator.userAgent)) ? event.metaKey : event.ctrlKey))
 					return
 
 				event.preventDefault()
 
-				ref.action.current()
+				if (!event.repeat)
+					ref.action.current()
 			},
 		}
 
