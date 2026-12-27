@@ -23,6 +23,13 @@ function run(directory: string, argument: string[]): Bun.SyncSubprocess<'pipe', 
 }
 
 describe('add()', (): void => {
+	test('copies every directory serving one module alone together with that module', (): void => {
+		const directory = stage({})
+
+		expect(run(directory, [ 'add', 'class' ]).stdout.toString()).toContain('utilities/class/primitive/index.ts')
+		expect([ 'src/canggu/utilities/class/index.ts', 'src/canggu/utilities/class/primitive/index.ts' ].every((path: string): boolean => existsSync(join(directory, path)))).toBe(true)
+	})
+
 	test('copies every module requested together with every module imported beneath the directories configured', (): void => {
 		const directory = stage({ alias : { components : '@/kit/components', composites : '@/kit/composites', utilities : '@/kit/utilities' }, directory : { components : 'kit/components', composites : 'kit/composites', style : 'kit/styles', utilities : 'kit/utilities' } })
 
@@ -75,5 +82,10 @@ describe('list()', (): void => {
 	test('names every module of every classification upon one line for each classification', (): void => {
 		expect(run(stage(undefined), [ 'list' ]).stdout.toString().split('\n').filter((line: string): boolean => line.length > 0).map((line: string): string => line.slice(0, line.indexOf(':')))).toEqual([ 'Components', 'Composites', 'Hooks', 'Utilities' ])
 		expect(run(stage(undefined), [ 'list' ]).stdout.toString()).toContain('Composites: command, message/scroll, sidebar, step')
+	})
+
+	test('omits every directory serving one module alone', (): void => {
+		expect(run(stage(undefined), [ 'list' ]).stdout.toString()).toContain('Utilities: class, theme\n')
+		expect(run(stage(undefined), [ 'list' ]).stdout.toString()).not.toContain('/types')
 	})
 })
