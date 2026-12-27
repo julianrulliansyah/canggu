@@ -1,12 +1,12 @@
 import type { ChunkAddonFunction, UserConfig } from 'tsdown'
 
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 
 import { compileToSource, mergeConfigs } from 'cn/compiler'
 import { defaultConfig }                 from 'cn/config'
 
 export const config: UserConfig = {
-	banner   : (context: Parameters<ChunkAddonFunction>[0]): string => context.fileName.startsWith('scripts' + '/') ? '#!/usr/bin/env node' : [ '.tsx', '.ts' ].map((extension: string): string => 'src' + '/' + context.fileName.replace(/\.js$/, extension)).some((path: string): boolean => existsSync(path) && readFileSync(path, 'utf8').startsWith('\'use client\'')) ? '"use client"' : '',
+	banner   : (context: Parameters<ChunkAddonFunction>[0]): string => context.fileName.startsWith('scripts' + '/') ? '#!/usr/bin/env node' : '',
 	checks   : { moduleLevelDirective : false },
 	clean    : true,
 	dts      : true,
