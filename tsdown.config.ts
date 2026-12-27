@@ -13,7 +13,7 @@ export const config: UserConfig = {
 	entry    : [ 'src/index.ts', 'src/components/**/index.tsx', 'src/composites/**/index.tsx', 'src/hooks/*/index.ts', 'src/utilities/*/index.ts', 'src/scripts/index.ts' ],
 	platform : 'neutral',
 	unbundle : true,
-	plugins  : [ { name : 'class', transform : { filter : { id : /\/src\/utilities\/class\/index\.ts$/ }, handler : async (_: string, path: string): Promise<string> => [ 'import { createCn } from \'cn/engine\'', compileToSource(mergeConfigs(defaultConfig(), (await import(path.replace(/index\.ts$/, 'config/index.ts'))).config), { banner : '' }).replace('export default', 'const tables ='), 'export const cn = createCn(tables)' ].join('\n') } } ],
+	plugins  : [ { name : 'class', transform : { filter : { id : /\/src\/utilities\/class\/index\.ts$/ }, handler : async (_: string, path: string): Promise<string> => [ 'import { createCn } from \'cn/engine\'', compileToSource(mergeConfigs(defaultConfig(), (await import(path.replace(/index\.ts$/, 'primitive/index.ts'))).primitive), { banner : '' }).replace('export default', 'const tables ='), 'export const cn = createCn(tables)' ].join('\n') } } ],
 	hooks    : {
 		'build:done' : (): void => {
 			const stylesheet = readFileSync('src/assets/styles/index.css', 'utf8')
