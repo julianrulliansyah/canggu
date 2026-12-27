@@ -3,7 +3,7 @@
 import type { CSSProperties, JSX, MouseEvent } from 'react'
 import type * as Component                     from '@/composites/sidebar/types'
 
-import { createContext, use, useState } from 'react'
+import { createContext, use, useId, useState } from 'react'
 
 import { mergeProps, useRender }                         from '@base-ui/react'
 import { cva }                                           from 'class-variance-authority'
@@ -16,6 +16,7 @@ import { Keyboard, KeyboardGroup }                                              
 import { Separator }                                                                                  from '@/components/separator'
 import { Skeleton }                                                                                   from '@/components/skeleton'
 import { Tooltip, TooltipPopup, TooltipProvider, TooltipTrigger }                                     from '@/components/tooltip'
+import { width }                                                                                      from '@/composites/sidebar/utilities'
 import { useKeyboard }                                                                                from '@/hooks/keyboard'
 import { useSmall }                                                                                   from '@/hooks/responsive'
 import { cn }                                                                                         from '@/utilities/class'
@@ -238,9 +239,9 @@ export function SidebarMenuBadge({ className, render, ...property }: Component.S
 }
 
 export function SidebarMenuSkeleton({ className, icon = false, render, ...property }: Component.SidebarMenuSkeleton): JSX.Element {
-	const state = { width : useState((): string => String(Math.floor(Math.random() * 40) + 50) + '%') }
+	const identity = useId()
 
-	return useRender({ defaultTagName : 'div', props : mergeProps<'div'>({ children : <>{icon ? <Skeleton data-sidebar={'menu-skeleton-icon'} className={'size-4 rounded-md'} /> : null}<Skeleton data-sidebar={'menu-skeleton-text'} className={'h-4 max-w-(--skeleton-width) flex-1'} style={{ '--skeleton-width' : state.width[0] } as CSSProperties} /></>, className : cn('flex h-8 items-center gap-2 rounded-md px-2', className) }, property), render : render, state : { sidebar : 'menu-skeleton', slot : 'sidebar-menu-skeleton' } })
+	return useRender({ defaultTagName : 'div', props : mergeProps<'div'>({ children : <>{icon ? <Skeleton data-sidebar={'menu-skeleton-icon'} className={'size-4 rounded-md'} /> : null}<Skeleton data-sidebar={'menu-skeleton-text'} className={'h-4 max-w-(--skeleton-width) flex-1'} style={{ '--skeleton-width' : width(identity) } as CSSProperties} /></>, className : cn('flex h-8 items-center gap-2 rounded-md px-2', className) }, property), render : render, state : { sidebar : 'menu-skeleton', slot : 'sidebar-menu-skeleton' } })
 }
 
 export function SidebarMenuSub({ className, render, ...property }: Component.SidebarMenuSub): JSX.Element {
