@@ -8,6 +8,7 @@ import { fileURLToPath }                                                        
 
 const command        : Script.Command                 = stamp(join(dirname(fileURLToPath(import.meta.url)), '..', '..'))
 const classification : Script.CommandClassification[] = [ 'components', 'composites', 'hooks', 'utilities' ]
+const interior       : Script.CommandInterior[]       = [ 'primitive', 'types', 'utilities' ]
 const fallback       : Script.CommandConfig           = { alias : { components : '@/canggu/components', composites : '@/canggu/composites', hooks : '@/canggu/hooks', utilities : '@/canggu/utilities' }, directory : { components : 'src/canggu/components', composites : 'src/canggu/composites', hooks : 'src/canggu/hooks', style : 'src/canggu/styles', utilities : 'src/canggu/utilities' } }
 
 function stamp(path: string): Script.Command {
@@ -43,7 +44,7 @@ function loader(text: string): Script.CommandLoader {
 }
 
 function component(classification: Script.CommandModule['classification']): string[] {
-	const traverse = (base: string): string[] => readdirSync(join(command, 'src', classification, base)).filter((each: string): boolean => !(each === 'types' || each === 'utilities') && statSync(join(command, 'src', classification, base, each)).isDirectory()).flatMap((each: string): string[] => [ ...(existsSync(join(command, 'src', classification, base, each, 'index.tsx')) || existsSync(join(command, 'src', classification, base, each, 'index.ts')) ? [ join(base, each) ] : []), ...traverse(join(base, each)) ])
+	const traverse = (base: string): string[] => readdirSync(join(command, 'src', classification, base)).filter((each: string): boolean => !interior.some((member: Script.CommandInterior): boolean => member === each) && statSync(join(command, 'src', classification, base, each)).isDirectory()).flatMap((each: string): string[] => [ ...(existsSync(join(command, 'src', classification, base, each, 'index.tsx')) || existsSync(join(command, 'src', classification, base, each, 'index.ts')) ? [ join(base, each) ] : []), ...traverse(join(base, each)) ])
 
 	return traverse('').sort()
 }
@@ -55,7 +56,7 @@ function locate(name: string): Script.CommandModule | null {
 }
 
 function tree(module: Script.CommandModule): string[] {
-	const traverse = (base: string, deep: boolean): string[] => readdirSync(join(command, 'src', module.classification, module.name, base)).flatMap((each: string): string[] => statSync(join(command, 'src', module.classification, module.name, base, each)).isDirectory() ? (deep || each === 'types' || each === 'utilities' ? traverse(join(base, each), true) : []) : [ join(base, each) ])
+	const traverse = (base: string, deep: boolean): string[] => readdirSync(join(command, 'src', module.classification, module.name, base)).flatMap((each: string): string[] => statSync(join(command, 'src', module.classification, module.name, base, each)).isDirectory() ? (deep || interior.some((member: Script.CommandInterior): boolean => member === each) ? traverse(join(base, each), true) : []) : [ join(base, each) ])
 
 	return traverse('', false)
 }
@@ -82,7 +83,7 @@ function gather(selection: string[]): Script.CommandGather {
 					continue
 
 				if (classification.some((each: Script.CommandClassification): boolean => specify.startsWith('@/' + each + '/')))
-					traverse(specify.slice(2).replace(/\/(types|utilities)$/, ''))
+					traverse(specify.slice(2).replace(new RegExp('(/(' + interior.join('|') + '))+$'), ''))
 				else if (!specify.startsWith('@/') && !specify.startsWith('.') && !specify.startsWith('node:') && !specify.startsWith('react'))
 					requirement.add(specify.startsWith('@') ? specify.split('/').slice(0, 2).join('/') : specify.split('/')[0] ?? specify)
 			}
