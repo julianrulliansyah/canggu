@@ -78,26 +78,27 @@
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
-			"import": "./dist/index.js"
+			"default": "./dist/index.js"
 		},
 		"./components/*": {
 			"types": "./dist/components/*/index.d.ts",
-			"import": "./dist/components/*/index.js"
+			"default": "./dist/components/*/index.js"
 		},
 		"./composites/*": {
 			"types": "./dist/composites/*/index.d.ts",
-			"import": "./dist/composites/*/index.js"
+			"default": "./dist/composites/*/index.js"
 		},
 		"./font.css": "./dist/font.css",
 		"./hooks/*": {
 			"types": "./dist/hooks/*/index.d.ts",
-			"import": "./dist/hooks/*/index.js"
+			"default": "./dist/hooks/*/index.js"
 		},
+		"./package.json": "./package.json",
 		"./styles.css": "./dist/styles.css",
 		"./themes/*": "./dist/themes/*",
 		"./utilities/*": {
 			"types": "./dist/utilities/*/index.d.ts",
-			"import": "./dist/utilities/*/index.js"
+			"default": "./dist/utilities/*/index.js"
 		}
 	},
 	"sideEffects": [
