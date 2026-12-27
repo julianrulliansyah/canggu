@@ -1,3 +1,22 @@
+## [1.1.9](https://github.com/julianrulliansyah/canggu/compare/v1.1.8...v1.1.9) (2026-12-27)
+
+### Resolutions
+
+* **assets/styles:** enlarge menu rows and controls upon narrow screens ([719d70c](https://github.com/julianrulliansyah/canggu/commit/719d70c687f2bf1a538f2f8bda8a7fab210d25bf))
+* **composites/sidebar:** derive width of skeleton from stable identity ([b19c788](https://github.com/julianrulliansyah/canggu/commit/b19c788497b26b91a0ad2d66042361dbdd785950))
+* **scripts:** bind every internal directory to parent module ([8d52399](https://github.com/julianrulliansyah/canggu/commit/8d523995eee4148c0cca311ac3eb14d6c8a2e281))
+
+### Refinements
+
+* **codebase:** emit single client directive within every module ([dadfbd3](https://github.com/julianrulliansyah/canggu/commit/dadfbd3b240fa7ea5d089f3e35753ca1222ecfaa))
+* **codebase:** expose manifest and default condition and refresh lockfile ([39d3179](https://github.com/julianrulliansyah/canggu/commit/39d317989b36954835b4063fe5219de2c5d75762))
+* **codebase:** precompile tables resolving class conflicts ([6644424](https://github.com/julianrulliansyah/canggu/commit/664442495ecd7a5f45f8e11b70207e8962d9d6ee))
+* **utilities/class:** admit arbitrary names within theme scales ([362f58d](https://github.com/julianrulliansyah/canggu/commit/362f58db03c535c80b2fc2b796c01e62e31e3784))
+
+### Refactors
+
+* **codebase:** import primitive module within bundler plugin ([f810e2b](https://github.com/julianrulliansyah/canggu/commit/f810e2b644a56a88dd939ef8904e1a27903c9b5f))
+
 ## [1.1.8](https://github.com/julianrulliansyah/canggu/compare/v1.1.7...v1.1.8) (2026-12-24)
 
 ### Refinements
