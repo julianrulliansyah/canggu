@@ -2,6 +2,9 @@ import type { ChunkAddonFunction, UserConfig } from 'tsdown'
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 
+import { compileToSource, mergeConfigs } from 'cn/compiler'
+import { defaultConfig }                 from 'cn/config'
+
 export const config: UserConfig = {
 	banner   : (context: Parameters<ChunkAddonFunction>[0]): string => context.fileName.startsWith('scripts' + '/') ? '#!/usr/bin/env node' : [ '.tsx', '.ts' ].map((extension: string): string => 'src' + '/' + context.fileName.replace(/\.js$/, extension)).some((path: string): boolean => existsSync(path) && readFileSync(path, 'utf8').startsWith('\'use client\'')) ? '"use client"' : '',
 	checks   : { moduleLevelDirective : false },
@@ -10,6 +13,7 @@ export const config: UserConfig = {
 	entry    : [ 'src/index.ts', 'src/components/**/index.tsx', 'src/composites/**/index.tsx', 'src/hooks/*/index.ts', 'src/utilities/*/index.ts', 'src/scripts/index.ts' ],
 	platform : 'neutral',
 	unbundle : true,
+	plugins  : [ { name : 'class', transform : { filter : { id : /\/src\/utilities\/class\/index\.ts$/ }, handler : async (_: string, path: string): Promise<string> => [ 'import { createCn } from \'cn/engine\'', compileToSource(mergeConfigs(defaultConfig(), (await import(path.replace(/index\.ts$/, 'config/index.ts'))).config), { banner : '' }).replace('export default', 'const tables ='), 'export const cn = createCn(tables)' ].join('\n') } } ],
 	hooks    : {
 		'build:done' : (): void => {
 			const stylesheet = readFileSync('src/assets/styles/index.css', 'utf8')
