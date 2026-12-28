@@ -42,5 +42,5 @@ export function ImageAvatarGroup({ className, render, ...property }: Component.I
 }
 
 export function ImageAvatarGroupCount({ className, render, ...property }: Component.ImageAvatarGroupCount): JSX.Element {
-	return useRender({ defaultTagName : 'div', props : mergeProps<'div'>({ className : cn('relative flex size-8 shrink-0 items-center justify-center rounded-full bg-mute text-xs text-mute-foreground ring-2 ring-background group-has-data-[size=lg]/image-avatar-group:size-10 group-has-data-[size=sm]/image-avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/image-avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/image-avatar-group:[&>svg]:size-3', className) }, property), render : render, state : { slot : 'image-avatar-group-count' } })
+	return useRender({ defaultTagName : 'div', props : mergeProps<'div'>({ className : cn('relative flex size-8.5 shrink-0 items-center justify-center rounded-full bg-mute text-xs text-mute-foreground ring-2 ring-background group-has-data-[size=lg]/image-avatar-group:size-10 group-has-data-[size=sm]/image-avatar-group:size-7 [&>svg]:size-4 group-has-data-[size=lg]/image-avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/image-avatar-group:[&>svg]:size-3', className) }, property), render : render, state : { slot : 'image-avatar-group-count' } })
 }
