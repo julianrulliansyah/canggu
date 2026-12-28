@@ -21,12 +21,12 @@ export function Command({ children, className, ...property }: Component.Command)
 export function CommandDialog({ children, className, close = false, description = 'Search for a command to run...', title = 'Command Palette', ...property }: Component.CommandDialog): JSX.Element {
 	return (
 		<Dialog {...property}>
-			<DialogHeader className={'sr-only'}>
-				<DialogTitle>{title}</DialogTitle>
-				<DialogDescription>{description}</DialogDescription>
-			</DialogHeader>
-
 			<DialogPopup className={cn('top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0', className)} close={close}>
+				<DialogHeader className={'sr-only'}>
+					<DialogTitle>{title}</DialogTitle>
+					<DialogDescription>{description}</DialogDescription>
+				</DialogHeader>
+
 				{children}
 			</DialogPopup>
 		</Dialog>
