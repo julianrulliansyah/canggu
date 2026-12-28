@@ -1,3 +1,24 @@
+## [1.1.10](https://github.com/julianrulliansyah/canggu/compare/v1.1.9...v1.1.10) (2026-12-28)
+
+### Resolutions
+
+* **components/carousel:** reconcile arrow keys with orientation and reading direction ([c998ebb](https://github.com/julianrulliansyah/canggu/commit/c998ebbba368e413aaa35da74007b59c7b21eaf9))
+* **components/form:** bestow accessible names upon each icon control of combobox ([05ac6b0](https://github.com/julianrulliansyah/canggu/commit/05ac6b0b415716f391cf6dbf5e691d7f2dca6094))
+* **components/form:** relinquish former date once governing value becomes vacant ([aea3685](https://github.com/julianrulliansyah/canggu/commit/aea368506aaac01388692d93b90cfb834f430bcc))
+* **components/image:** harmonize dimensions of group count with adjacent avatars ([2bb63a4](https://github.com/julianrulliansyah/canggu/commit/2bb63a4d6616bc8ad6d32ed52b712759d0cb54d6))
+* **components/item:** confer list semantics upon each item enclosed within group ([f0be045](https://github.com/julianrulliansyah/canggu/commit/f0be045ea20ca1e270d35fb3b6181d50adb27290))
+* **components/pagination:** derive accessible name of links from visible wording ([e7b4720](https://github.com/julianrulliansyah/canggu/commit/e7b47203831278a40df3dca17814821517d4d486))
+* **components/toggle:** preserve declared spacing of group beside bespoke styles ([7048f00](https://github.com/julianrulliansyah/canggu/commit/7048f00275add3ff721a7b2543fbd05e8a361fdf))
+* **composites/command:** confine title and description within boundary of dialog ([bd751d6](https://github.com/julianrulliansyah/canggu/commit/bd751d6f492b4664401db6c885bc5867ece94244))
+* **composites/message:** sustain adherence to latest message throughout smooth scroll ([b849422](https://github.com/julianrulliansyah/canggu/commit/b8494222cfc9e778f48dc833f62276acbcc44502))
+* **composites/sidebar:** convey attributes of consumer into sheet upon narrow screens ([c9947c3](https://github.com/julianrulliansyah/canggu/commit/c9947c3f02b4028b98a5da1cc81722a2ac2996b7))
+* **hooks/keyboard:** disregard recurring keystrokes and tolerate capital letters ([5329ae0](https://github.com/julianrulliansyah/canggu/commit/5329ae004f5711d5bb66a18a3ec8f421afe87bfe))
+
+### Refinements
+
+* **assets/styles:** keep full height of controls upon wide screens within echo ([a571892](https://github.com/julianrulliansyah/canggu/commit/a571892edeff64ddbd8bcae4bf3142eda03b7abe))
+* **components/typography:** codify hierarchy of headings and subordinate prose ([ec7b67f](https://github.com/julianrulliansyah/canggu/commit/ec7b67f9e77a314ab1ee7ecd2e5c188889677cea))
+
 ## [1.1.9](https://github.com/julianrulliansyah/canggu/compare/v1.1.8...v1.1.9) (2026-12-27)
 
 ### Resolutions
