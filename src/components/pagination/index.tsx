@@ -28,13 +28,13 @@ export function PaginationLink({ active = false, className, icon = true, render,
 export function PaginationNext({ className, render, text = 'Next', ...property }: Component.PaginationNext): JSX.Element {
 	const label = useRender({ defaultTagName : 'span', props : { children : text, className : cn('hidden', 'sm:block') } })
 
-	return useRender({ defaultTagName : 'a', props : mergeProps<'a'>({ 'aria-label' : 'Go to next page', children : <>{label}<ChevronRight data-icon={'inline-end'} className={'rtl:rotate-180'} /></>, className : cn(ButtonCVA({ icon : false, size : 'md', variant : 'ghost' }), 'pe-1.5!', className) }, property), render : render, state : { slot : 'pagination-link' } })
+	return useRender({ defaultTagName : 'a', props : mergeProps<'a'>({ 'aria-label' : text, children : <>{label}<ChevronRight data-icon={'inline-end'} className={'rtl:rotate-180'} /></>, className : cn(ButtonCVA({ icon : false, size : 'md', variant : 'ghost' }), 'pe-1.5!', className) }, property), render : render, state : { slot : 'pagination-link' } })
 }
 
 export function PaginationPrevious({ className, render, text = 'Previous', ...property }: Component.PaginationPrevious): JSX.Element {
 	const label = useRender({ defaultTagName : 'span', props : { children : text, className : cn('hidden', 'sm:block') } })
 
-	return useRender({ defaultTagName : 'a', props : mergeProps<'a'>({ 'aria-label' : 'Go to previous page', children : <><ChevronLeft data-icon={'inline-start'} className={'rtl:rotate-180'} />{label}</>, className : cn(ButtonCVA({ icon : false, size : 'md', variant : 'ghost' }), 'ps-1.5!', className) }, property), render : render, state : { slot : 'pagination-link' } })
+	return useRender({ defaultTagName : 'a', props : mergeProps<'a'>({ 'aria-label' : text, children : <><ChevronLeft data-icon={'inline-start'} className={'rtl:rotate-180'} />{label}</>, className : cn(ButtonCVA({ icon : false, size : 'md', variant : 'ghost' }), 'ps-1.5!', className) }, property), render : render, state : { slot : 'pagination-link' } })
 }
 
 export function PaginationEllipsis({ className, render, ...property }: Component.PaginationEllipsis): JSX.Element {
