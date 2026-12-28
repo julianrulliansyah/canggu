@@ -57,12 +57,12 @@ export function SidebarStatic({ children, className, render, ...property }: Comp
 	return useRender({ defaultTagName : 'div', props : mergeProps<'div'>({ children : children, className : cn('flex h-full w-(--sidebar-width) flex-col bg-sidebar text-sidebar-foreground', className) }, property), render : render, state : { slot : 'sidebar' } })
 }
 
-export function SidebarSmall({ children, side = 'left' }: Component.Sidebar): JSX.Element {
+export function SidebarSmall({ children, className, collapse, side = 'left', style, variant, ...property }: Component.Sidebar): JSX.Element {
 	const sidebar = useSidebar()
 
 	return (
 		<DialogSheet open={sidebar.mobile.open} onOpenChange={sidebar.mobile.set}>
-			<DialogSheetPopup data-sidebar={'sidebar'} data-slot={'sidebar'} data-mobile={'true'} close={false} side={side} className={'w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground'} style={{ '--sidebar-width' : provision.small } as CSSProperties}>
+			<DialogSheetPopup data-sidebar={'sidebar'} data-slot={'sidebar'} data-mobile={'true'} close={false} side={side} className={cn('w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground', className)} style={{ '--sidebar-width' : provision.small, ...style } as CSSProperties} {...property}>
 				<DialogSheetHeader className={'sr-only'}>
 					<DialogSheetTitle>Sidebar</DialogSheetTitle>
 					<DialogSheetDescription>Displays the mobile sidebar.</DialogSheetDescription>
