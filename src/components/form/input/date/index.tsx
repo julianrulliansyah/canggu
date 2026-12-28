@@ -17,7 +17,13 @@ import { cn }                                    from '@/utilities/class'
 export function FormInputDate({ className, defaultValue, locale, onValueChange, pattern = 'PPP', placeholder = 'Pick a date', value, ...property }: Component.FormInputDate): JSX.Element {
 	const state = {
 		open  : useState(false),
-		value : useState<Date | undefined>(defaultValue),
+		value : useState<Date | undefined>(value ?? defaultValue),
+		prior : useState(value),
+	}
+
+	if (!(state.prior[0] === value)) {
+		state.prior[1](value)
+		state.value[1](value)
 	}
 
 	const perform = {
@@ -45,7 +51,13 @@ export function FormInputDate({ className, defaultValue, locale, onValueChange, 
 export function FormInputDateRange({ className, defaultValue, locale, month = 2, onValueChange, pattern = 'PPP', placeholder = 'Pick a range', value, ...property }: Component.FormInputDateRange): JSX.Element {
 	const state = {
 		open  : useState(false),
-		value : useState<DateRange | undefined>(defaultValue),
+		value : useState<DateRange | undefined>(value ?? defaultValue),
+		prior : useState(value),
+	}
+
+	if (!(state.prior[0] === value)) {
+		state.prior[1](value)
+		state.value[1](value)
 	}
 
 	const perform = {
