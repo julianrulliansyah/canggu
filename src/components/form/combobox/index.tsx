@@ -25,7 +25,7 @@ export function FormComboboxTrigger({ children, className, ...property }: Compon
 }
 
 export function FormComboboxClear(property: Component.FormComboboxClear): JSX.Element {
-	return <Combobox.Clear data-slot={'combobox-clear'} render={<FormInputGroupButton variant={'ghost'} icon size={'xs'} />} {...property}><X className={'pointer-events-none'} /></Combobox.Clear>
+	return <Combobox.Clear data-slot={'combobox-clear'} aria-label={'Clear selection'} render={<FormInputGroupButton variant={'ghost'} icon size={'xs'} />} {...property}><X className={'pointer-events-none'} /></Combobox.Clear>
 }
 
 export function FormComboboxPopup({ align = 'start', alignOffset, anchor, className, side, sideOffset = 6, ...property }: Component.FormComboboxPopup): JSX.Element {
@@ -81,7 +81,7 @@ export function FormComboboxChip({ children, className, remove = true, ...proper
 			
 			{
 				remove && (
-					<Combobox.ChipRemove data-slot={'combobox-chip-remove'} className={'-ms-1 opacity-50 hover:opacity-100'} render={<Button variant={'ghost'} icon size={'xs'} />}>
+					<Combobox.ChipRemove data-slot={'combobox-chip-remove'} aria-label={'Remove'} className={'-ms-1 opacity-50 hover:opacity-100'} render={<Button variant={'ghost'} icon size={'xs'} />}>
 						<X className={'pointer-events-none'} />
 					</Combobox.ChipRemove>
 				)
@@ -106,7 +106,7 @@ export function FormComboboxInputGroup({ children, className, clear = false, dis
 			<FormInputGroupAddon side={'end'}>
 				{
 					trigger && (
-						<FormInputGroupButton icon size={'xs'} variant={'ghost'} data-slot={'input-group-button'} disabled={disabled} className={'group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent'} render={<FormComboboxTrigger />} />
+						<FormInputGroupButton icon size={'xs'} variant={'ghost'} data-slot={'input-group-button'} aria-label={'Open list'} disabled={disabled} className={'group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent'} render={<FormComboboxTrigger />} />
 					)
 				}
 
