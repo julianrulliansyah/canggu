@@ -3,6 +3,8 @@
 import type { JSX }        from 'react'
 import type * as Component from '@/components/item/types'
 
+import { createContext, use } from 'react'
+
 import { mergeProps, useRender } from '@base-ui/react'
 import { cva }                   from 'class-variance-authority'
 
@@ -41,12 +43,18 @@ export const ItemMediaCVA = cva('flex shrink-0 items-center justify-center gap-2
 	},
 })
 
+const ItemGroupContext = createContext(false)
+
 export function Item({ className, render, size = 'md', variant = 'base', ...property }: Component.Item): JSX.Element {
-	return useRender({ defaultTagName : 'div', props : mergeProps<'div'>({ className : cn(ItemCVA({ className, size, variant })) }, property), render : render, state : { slot : 'item', size : size, variant : variant } })
+	const group = use(ItemGroupContext)
+
+	return useRender({ defaultTagName : 'div', props : mergeProps<'div'>({ className : cn(ItemCVA({ className, size, variant })), role : group && render === undefined ? 'listitem' : undefined }, property), render : render, state : { slot : 'item', size : size, variant : variant } })
 }
 
 export function ItemGroup({ className, render, ...property }: Component.ItemGroup): JSX.Element {
-	return useRender({ defaultTagName : 'div', props : mergeProps<'div'>({ className : cn('group/item-group flex w-full flex-col gap-4 has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2', className), role : 'list' }, property), render : render, state : { slot : 'item-group' } })
+	const group = useRender({ defaultTagName : 'div', props : mergeProps<'div'>({ className : cn('group/item-group flex w-full flex-col gap-4 has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2', className), role : 'list' }, property), render : render, state : { slot : 'item-group' } })
+
+	return <ItemGroupContext value>{group}</ItemGroupContext>
 }
 
 export function ItemHeader({ className, render, ...property }: Component.ItemHeader): JSX.Element {
