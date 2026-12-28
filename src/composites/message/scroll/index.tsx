@@ -26,6 +26,7 @@ export function MessageScroll({ className, render, ...property }: Component.Mess
 	const state = { scrollable : useState<Component.MessageScrollEdge>({ end : false, start : false }) }
 	const ref   = {
 		content  : useRef<HTMLDivElement | null>(null),
+		position : useRef(0),
 		stick    : useRef(true),
 		viewport : useRef<HTMLDivElement | null>(null),
 	}
@@ -38,7 +39,8 @@ export function MessageScroll({ className, render, ...property }: Component.Mess
 			const start = ref.viewport.current.scrollTop > 1
 			const end   = ref.viewport.current.scrollHeight - ref.viewport.current.clientHeight - ref.viewport.current.scrollTop > 1
 
-			ref.stick.current = !end
+			ref.stick.current = !end || (ref.stick.current && ref.viewport.current.scrollTop >= ref.position.current)
+			ref.position.current = ref.viewport.current.scrollTop
 
 			state.scrollable[1]((edge: Component.MessageScrollEdge): Component.MessageScrollEdge => edge.start === start && edge.end === end ? edge : { end : end, start : start })
 		}, []),
@@ -101,7 +103,7 @@ export function MessageScrollButton({ children, className, direction = 'end', ic
 	const { scroll, scrollable } = useScroll()
 
 	return (
-		<Button data-slot={'message-scroll-button'} data-active={scrollable[direction] ? '' : undefined} data-direction={direction} icon={icon} size={size} variant={variant} aria-hidden={!scrollable[direction]} aria-label={direction === 'end' ? 'Scroll to end' : 'Scroll to start'} tabIndex={scrollable[direction] ? undefined : -1} onClick={() => scroll[direction]()} className={cn('absolute inset-s-1/2 -translate-x-1/2 border-edge bg-background text-foreground transition-[translate,scale,opacity] duration-200 not-data-active:pointer-events-none not-data-active:scale-95 not-data-active:opacity-0 not-data-active:duration-400 not-data-active:ease-[cubic-bezier(0.7,0,0.84,0)] hover:bg-mute hover:text-foreground data-[direction=end]:bottom-4 data-[direction=end]:not-data-active:translate-y-full data-[direction=start]:top-4 data-[direction=start]:not-data-active:-translate-y-full rtl:translate-x-1/2 data-active:translate-y-0 data-active:scale-100 data-active:opacity-100 data-active:ease-[cubic-bezier(0.25,1,0.35,1)] data-[direction=start]:[&_svg]:rotate-180', className)} {...property}>
+		<Button data-slot={'message-scroll-button'} data-active={scrollable[direction] ? '' : undefined} data-direction={direction} icon={icon} size={size} variant={variant} aria-hidden={!scrollable[direction]} aria-label={direction === 'end' ? 'Scroll to end' : 'Scroll to start'} tabIndex={scrollable[direction] ? undefined : -1} className={cn('absolute inset-s-1/2 -translate-x-1/2 border-edge bg-background text-foreground transition-[translate,scale,opacity] duration-200 not-data-active:pointer-events-none not-data-active:scale-95 not-data-active:opacity-0 not-data-active:duration-400 not-data-active:ease-[cubic-bezier(0.7,0,0.84,0)] hover:bg-mute hover:text-foreground data-[direction=end]:bottom-4 data-[direction=end]:not-data-active:translate-y-full data-[direction=start]:top-4 data-[direction=start]:not-data-active:-translate-y-full rtl:translate-x-1/2 data-active:translate-y-0 data-active:scale-100 data-active:opacity-100 data-active:ease-[cubic-bezier(0.25,1,0.35,1)] data-[direction=start]:[&_svg]:rotate-180', className)} {...mergeProps<typeof Button>({ onClick : (): void => scroll[direction]() }, property)}>
 			{children ?? <ArrowDownIcon />}
 		</Button>
 	)
