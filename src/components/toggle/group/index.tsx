@@ -12,11 +12,11 @@ import { cn }     from '@/utilities/class'
 
 const ToggleGroupContext = createContext<Component.ToggleGroupValue>({ space : 2 })
 
-export function ToggleGroup({ children, className, size, space = 2, variant, ...property }: Component.ToggleGroup): JSX.Element {
-	const style: Component.ToggleGroupStyle = { '--space' : space }
+export function ToggleGroup({ children, className, size, space = 2, style, variant, ...property }: Component.ToggleGroup): JSX.Element {
+	const gap: Component.ToggleGroupStyle = { '--space' : space }
 
 	return (
-		<ToggleGroupPrimitive data-slot={'toggle-group'} data-variant={variant} data-size={size} data-space={space} style={style} className={cn('group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--space))] rounded-lg data-[size=sm]:rounded-[min(var(--radius-md),0.625rem)] data-vertical:flex-col data-vertical:items-stretch', className)} {...property}>
+		<ToggleGroupPrimitive data-slot={'toggle-group'} data-variant={variant} data-size={size} data-space={space} style={typeof style === 'function' ? (state) => ({ ...gap, ...style(state) }) : { ...gap, ...style }} className={cn('group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--space))] rounded-lg data-[size=sm]:rounded-[min(var(--radius-md),0.625rem)] data-vertical:flex-col data-vertical:items-stretch', className)} {...property}>
 			<ToggleGroupContext value={{ size, space, variant }}>{children}</ToggleGroupContext>
 		</ToggleGroupPrimitive>
 	)
